@@ -1,10 +1,10 @@
 # Ignore build outputs from performing a nix-build or `nix build` command
-result
-result-*
+**result
+**result-*
 
 # Ignore automatically generated direnv output
 .direnv
-*.qcow2
+**.qcow2
 
 # Ignore NixOS interactive test driver history
 **/.nixos-test-history
