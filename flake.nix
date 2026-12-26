@@ -1,6 +1,7 @@
 {
   outputs = _: let
     tackInputs = import ./.tack;
+    secrets = builtins.fromJSON (builtins.readFile ./secrets/secrets.json);
     inputs =
       tackInputs
       // {
@@ -15,7 +16,7 @@
             flake.overlays = import ./overlays {inherit inputs;};
           })
           // {
-            inherit inputs;
+            inherit inputs secrets;
           };
       };
   in
